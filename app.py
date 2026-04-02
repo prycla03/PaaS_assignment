@@ -42,6 +42,7 @@ def delete_task(id):
     return redirect(url_for('index'))
 
 if __name__ == "__main__":
-    # Railway provides the PORT environment variable [cite: 16]
+    # Get port from environment variable, default to 5000 for local testing
     port = int(os.environ.get("PORT", 5000))
+    # '0.0.0.0' is required to allow external access on Railway
     app.run(host='0.0.0.0', port=port)
