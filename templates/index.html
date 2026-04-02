@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Railway Task Tracker</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .task { margin-bottom: 10px; border-bottom: 1px solid #ccc; padding: 5px; }
+        .delete-btn { color: red; text-decoration: none; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Task Tracker</h1>
+    
+    <form action="/add" method="POST">
+        <input type="text" name="content" placeholder="Enter a new task..." required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+    {% for task in tasks %}
+    <div class="task">
+        {{ task.content }}
+        <a href="/delete/{{ task.id }}" class="delete-btn">[Delete]</a>
+    </div>
+    {% endfor %}
+</body>
+</html>
